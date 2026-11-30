@@ -33,9 +33,8 @@ vim.api.nvim_create_autocmd('LspAttach', {
     nmap('<F2>', vim.lsp.buf.rename, '[R]ename')
     nmap('<leader>ca', vim.lsp.buf.code_action, '[C]ode [A]ction')
 
-    nmap('gd', vim.lsp.buf.definition, '[G]oto [D]efinition')
-    nmap('<leader>r', vim.lsp.buf.references,
-      'Add lsp [R]eferences to quickfix list')
+    nmap('gd', function() vim.lsp.buf.definition({ loclist = true }) end, '[G]oto [D]efinition')
+    nmap('<leader>r', vim.lsp.buf.references, 'Add lsp [R]eferences to quickfix list')
     nmap('gI', function() vim.lsp.buf.implementation({ on_list = on_list }) end, '[G]oto [I]mplementation')
 
     local client = vim.lsp.get_client_by_id(ev.data.client_id)

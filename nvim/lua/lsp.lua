@@ -1,6 +1,7 @@
 vim.lsp.enable({
   "lua_ls",
-  "ts_ls",
+  "tsc",
+  -- "ts_ls",
   -- "clangd",
   -- "roslyn_ls"
 })
